@@ -1,5 +1,6 @@
 ﻿
 
+
 namespace Personalregister {
     internal class Program {
         
@@ -10,20 +11,73 @@ namespace Personalregister {
             Console.Write("Efternamn: ");
             string last = Console.ReadLine();
             Console.Write("Lön: ");
-            string salary = Console.ReadLine();
+            int salary;
+            int.TryParse(Console.ReadLine(), out salary);
 
-            int sal;
-            int.TryParse(salary, out sal);
-            Personal p = new(first, last, sal);
+            Personal p = new(first, last, salary);
             return p;
         }
 
         static void printEmployees(List<Personal> personal) {
+            if (personal.Count == 0) {
+                return;
+            }
             Console.WriteLine("\n-- Personallista --");
             foreach (Personal p in personal) {
                 p.Print();
                 Console.WriteLine("-------------------");
             }
+        }
+
+        static void editEmployee(List<Personal> personal) {
+            if(personal.Count == 0) {
+                return;
+            }
+            Console.WriteLine("\n-- Ändra personaluppgifter --");
+            printEmployees(personal);
+
+            Console.Write("Skriv in personal ID: ");
+            string input = Console.ReadLine();
+            if(input != null) {
+                Personal p = personal.Find(x => x.employeeId == input);
+                Console.WriteLine($"Ändrar {p.firstName} {p.lastName}");
+                Console.Write("Nytt Förnamn: ");
+                string first = Console.ReadLine();
+                p.firstName = first;
+
+                Console.Write("Nytt Efternamn: ");
+                string last = Console.ReadLine();
+                p.lastName = last;
+
+                Console.Write("Ny Lön: ");
+                int salary;
+                int.TryParse(Console.ReadLine(), out salary);
+                p.salary = salary;
+            }
+            else {
+                Console.Write("Ingen personal matchar angivet ID");
+            }
+
+        }
+
+        static void removeEmployee(List<Personal> personal) {
+            if (personal.Count == 0) {
+                return;
+            }
+            Console.WriteLine("\n-- Ta bort anställd --");
+            printEmployees(personal);
+
+            Console.Write("Skriv in personal ID att ta bort: ");
+            string input = Console.ReadLine();
+            if (input != null) {
+                Personal p = personal.Find(x => x.employeeId == input);
+                Console.WriteLine($"Tar bort {p.firstName} {p.lastName}");
+                personal.Remove(p);
+            }
+            else {
+                Console.Write("Ingen personal matchar angivet ID");
+            }
+
         }
 
         static void Main() {
@@ -34,7 +88,9 @@ namespace Personalregister {
                 Console.WriteLine("Menyval:");
                 Console.WriteLine("1. Lägg till anställd");
                 Console.WriteLine("2. Skriv ut registret");
-                Console.WriteLine("3. Avsluta programmet");
+                Console.WriteLine("3. Ändra anställd");
+                Console.WriteLine("4. Ta bort anställd");
+                Console.WriteLine("5. Avsluta programmet");
                 Console.Write("Val: ");
 
                 string input = Console.ReadLine();
@@ -46,7 +102,13 @@ namespace Personalregister {
                         printEmployees(personalLista);
                         break;
                     case "3":
-                        Console.WriteLine("Avslutar programmet...");
+                        editEmployee(personalLista);
+                        break;
+                    case "4":
+                        removeEmployee(personalLista);
+                        break;
+                    case "5":
+                        Console.WriteLine("Avslutar programmet..");
                         return;
                     default:
                         Console.WriteLine("Fel! Skriv in en siffra..");
