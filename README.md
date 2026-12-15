@@ -11,6 +11,6 @@ En klass (Personal) som hanterar personuppgifterna kopplade till anställda.
 
 ## Uppgift 2: Vilka attribut och metoder bör ingå i dessa klasser? 
 Alla uppgifter som kan tänkas behövas för en anställd bör vara attribut: ID, Namn, Lön, Anställningsdatum.
-Gjorde metoder för att hantera utskriften av en anställds uppgifter.
+Gjorde en metod för att hantera utskriften av en anställds uppgifter.
 
 ## Uppgift 3: Skriv programmet 
