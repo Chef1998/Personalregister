@@ -3,7 +3,7 @@
 
 namespace Personalregister {
     internal class Program {
-        
+
         static Personal createEmployee() {
             Console.WriteLine("\n-- Lägg till anställd --");
             Console.Write("Förnamn: ");
@@ -30,7 +30,7 @@ namespace Personalregister {
         }
 
         static void editEmployee(List<Personal> personal) {
-            if(personal.Count == 0) {
+            if (personal.Count == 0) {
                 return;
             }
             Console.WriteLine("\n-- Ändra personaluppgifter --");
@@ -38,7 +38,7 @@ namespace Personalregister {
 
             Console.Write("Skriv in personal ID: ");
             string input = Console.ReadLine();
-            if(input != null && personal.Exists(x => x.employeeId == input)) {
+            if (input != null && personal.Exists(x => x.employeeId == input)) {
                 Personal p = personal.Find(x => x.employeeId == input);
                 Console.WriteLine($"Ändrar {p.firstName} {p.lastName}");
                 Console.Write("Nytt Förnamn: ");
@@ -57,7 +57,6 @@ namespace Personalregister {
             else {
                 Console.WriteLine("Ingen personal matchar angivet ID");
             }
-
         }
 
         static void removeEmployee(List<Personal> personal) {
@@ -82,7 +81,7 @@ namespace Personalregister {
 
         static void Main() {
             List<Personal> personalLista = new List<Personal>();
-            
+
             Console.WriteLine("-- Personalregister --");
             while (true) {
                 Console.WriteLine("Menyval:");

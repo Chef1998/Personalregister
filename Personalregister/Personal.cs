@@ -16,12 +16,5 @@ namespace Personalregister {
             Console.WriteLine($"Lön: {salary}");
             Console.WriteLine($"Anställd: {employmentDate}");
         }
-        //public Personal(string first, string last, int salary){
-        //    firstName = first;
-        //    lastName = last;
-        //    this.salary = salary;
-        //    employmentDate = DateTime.Now;
-        //}
-
     }
 }
