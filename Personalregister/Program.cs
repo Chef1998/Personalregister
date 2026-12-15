@@ -76,7 +76,6 @@ namespace Personalregister {
             else {
                 Console.WriteLine("Ingen personal matchar angivet ID");
             }
-
         }
 
         static void Main() {
