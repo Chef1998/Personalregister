@@ -38,7 +38,7 @@ namespace Personalregister {
 
             Console.Write("Skriv in personal ID: ");
             string input = Console.ReadLine();
-            if(input != null) {
+            if(input != null && personal.Exists(x => x.employeeId == input)) {
                 Personal p = personal.Find(x => x.employeeId == input);
                 Console.WriteLine($"Ändrar {p.firstName} {p.lastName}");
                 Console.Write("Nytt Förnamn: ");
@@ -55,7 +55,7 @@ namespace Personalregister {
                 p.salary = salary;
             }
             else {
-                Console.Write("Ingen personal matchar angivet ID");
+                Console.WriteLine("Ingen personal matchar angivet ID");
             }
 
         }
@@ -69,13 +69,13 @@ namespace Personalregister {
 
             Console.Write("Skriv in personal ID att ta bort: ");
             string input = Console.ReadLine();
-            if (input != null) {
+            if (input != null && personal.Exists(x => x.employeeId == input)) {
                 Personal p = personal.Find(x => x.employeeId == input);
                 Console.WriteLine($"Tar bort {p.firstName} {p.lastName}");
                 personal.Remove(p);
             }
             else {
-                Console.Write("Ingen personal matchar angivet ID");
+                Console.WriteLine("Ingen personal matchar angivet ID");
             }
 
         }
